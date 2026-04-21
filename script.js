@@ -62,6 +62,7 @@ faqButtons.forEach((button) => {
 if (contactForm) {
   const submitButton = contactForm.querySelector('button[type="submit"]');
   const submitButtonLabel = submitButton?.textContent || "Claim Your Pioneer Status";
+  const turnstileWidget = contactForm.querySelector(".cf-turnstile");
 
   contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -69,10 +70,30 @@ if (contactForm) {
     const formData = new FormData(contactForm);
     const accessKey = formData.get("access_key")?.toString().trim() || "";
     const email = formData.get("email")?.toString().trim() || "";
+    const turnstileSiteKey = turnstileWidget?.getAttribute("data-sitekey")?.trim() || "";
+    const turnstileToken = formData.get("cf-turnstile-response")?.toString().trim() || "";
 
     if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY") {
       if (formNote) {
         formNote.textContent = "Add your real Web3Forms access key to the hidden access_key field before using the form.";
+        formNote.classList.remove("is-success");
+        formNote.classList.add("is-error");
+      }
+      return;
+    }
+
+    if (!turnstileSiteKey || turnstileSiteKey === "YOUR_TURNSTILE_SITE_KEY") {
+      if (formNote) {
+        formNote.textContent = "Add your real Cloudflare Turnstile site key before using the protected form.";
+        formNote.classList.remove("is-success");
+        formNote.classList.add("is-error");
+      }
+      return;
+    }
+
+    if (!turnstileToken) {
+      if (formNote) {
+        formNote.textContent = "Please complete the Turnstile verification before sending your assessment request.";
         formNote.classList.remove("is-success");
         formNote.classList.add("is-error");
       }
