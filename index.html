@@ -21,7 +21,6 @@
     rel="stylesheet"
   >
   <link rel="stylesheet" href="style.css">
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
   <div class="page-shell">
@@ -1213,11 +1212,11 @@
                 <textarea name="notes" rows="5" placeholder="What are you trying to automate or improve?"></textarea>
               </label>
             </div>
-            <div class="turnstile-wrap">
-              <div class="cf-turnstile" data-sitekey="0x4AAAAAADAuff72iyOsPhW1" data-theme="light" data-size="flexible"></div>
+            <div class="captcha-wrap">
+              <div class="h-captcha" data-captcha="true" data-theme="light"></div>
             </div>
             <button class="button button-primary" type="submit">Claim Your Pioneer Status</button>
-            <p class="form-note" id="form-note" role="status" aria-live="polite">We will send this assessment request directly to AppsAim through Web3Forms once Turnstile verification is complete.</p>
+            <p class="form-note" id="form-note" role="status" aria-live="polite">We will send this assessment request directly to AppsAim through Web3Forms once hCaptcha verification is complete.</p>
           </form>
         </div>
       </section>
@@ -1245,6 +1244,7 @@
     </footer>
   </div>
 
+  <script src="https://web3forms.com/client/script.js" async defer></script>
   <script src="script.js"></script>
 </body>
 </html>

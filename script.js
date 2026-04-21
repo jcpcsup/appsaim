@@ -62,7 +62,7 @@ faqButtons.forEach((button) => {
 if (contactForm) {
   const submitButton = contactForm.querySelector('button[type="submit"]');
   const submitButtonLabel = submitButton?.textContent || "Claim Your Pioneer Status";
-  const turnstileWidget = contactForm.querySelector(".cf-turnstile");
+  const hCaptchaWidget = contactForm.querySelector(".h-captcha");
 
   contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -70,8 +70,7 @@ if (contactForm) {
     const formData = new FormData(contactForm);
     const accessKey = formData.get("access_key")?.toString().trim() || "";
     const email = formData.get("email")?.toString().trim() || "";
-    const turnstileSiteKey = turnstileWidget?.getAttribute("data-sitekey")?.trim() || "";
-    const turnstileToken = formData.get("cf-turnstile-response")?.toString().trim() || "";
+    const hCaptchaToken = formData.get("h-captcha-response")?.toString().trim() || "";
 
     if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY") {
       if (formNote) {
@@ -82,18 +81,18 @@ if (contactForm) {
       return;
     }
 
-    if (!turnstileSiteKey || turnstileSiteKey === "YOUR_TURNSTILE_SITE_KEY") {
+    if (!hCaptchaWidget) {
       if (formNote) {
-        formNote.textContent = "Add your real Cloudflare Turnstile site key before using the protected form.";
+        formNote.textContent = "The hCaptcha widget is missing from the form.";
         formNote.classList.remove("is-success");
         formNote.classList.add("is-error");
       }
       return;
     }
 
-    if (!turnstileToken) {
+    if (!hCaptchaToken) {
       if (formNote) {
-        formNote.textContent = "Please complete the Turnstile verification before sending your assessment request.";
+        formNote.textContent = "Please complete the hCaptcha verification before sending your assessment request.";
         formNote.classList.remove("is-success");
         formNote.classList.add("is-error");
       }
